@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  R6T5 备课助手 · WPS 演示 Ribbon。
+  按钮 id / 文案 / enabled 需与 packages/shared/src/ribbon.ts 保持一致。
+  enabled="false" 为灰色禁用按钮（产品文档中的括号按钮）。
+  M0：暂未配置图标 getImage，后续补充 assets 图标。
+-->
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui" onLoad="OnAddinLoad">
+  <ribbon startFromScratch="false">
+    <tabs>
+      <tab id="r6t5Tab" label="R6T5 备课助手">
+
+        <group id="grpAccount" label="账号与云">
+          <button id="btnLogin" label="未登录" size="normal" enabled="false" />
+          <button id="btnCloud" label="R6T5 Cloud" size="normal" enabled="false" />
+        </group>
+
+        <group id="grpInsert" label="插入工具">
+          <button id="btnActivities" label="课堂活动" size="normal" onAction="OnAction" />
+          <button id="btnMindmap" label="思维导图" size="normal" onAction="OnAction" />
+          <button id="btnWeb" label="插入网页" size="normal" onAction="OnAction" />
+        </group>
+
+        <group id="grpInteract" label="课堂互动">
+          <button id="btnQuiz" label="随堂小测" size="normal" enabled="false" />
+          <button id="btnQr" label="二维码互动" size="normal" enabled="false" />
+        </group>
+
+        <group id="grpTeach" label="授课控制">
+          <button id="btnSlideshow" label="放映" size="normal" onAction="OnAction" />
+          <button id="btnPresenterView" label="演讲者视图" size="normal" enabled="false" />
+          <button id="btnCast" label="传屏放映" size="normal" enabled="false" />
+          <button id="btnStartClass" label="开始上课" size="normal" enabled="false" />
+          <button id="btnRehearse" label="课堂排练" size="normal" enabled="false" />
+        </group>
+
+        <group id="grpHelp" label="帮助">
+          <button id="btnAbout" label="关于" size="normal" onAction="OnAction" />
+          <button id="btnTutorial" label="教程" size="normal" enabled="false" />
+        </group>
+
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

@@ -1,0 +1,16 @@
+{
+  "name": "r6t5-classppt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "R6T5 备课授课助手：离线大屏授课插件（ppt/extra 分支）",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check:types": "tsc -b"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
