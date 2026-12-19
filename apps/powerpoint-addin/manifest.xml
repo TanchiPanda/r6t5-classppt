@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  R6T5 备课助手 · PowerPoint Web 加载项清单（M0 手写骨架）。
+  按钮与 packages/shared/src/ribbon.ts 对应；禁用态由 src/commands.ts 运行时下发。
+  首次使用：npm install；生成 assets 图标；npx office-addin-manifest validate manifest.xml。
+-->
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+  xsi:type="TaskPaneApp">
+
+  <Id>b7d2f4a1-9c3e-4b6a-8f2d-7e1c5a9b0d33</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>TanchiPanda</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="R6T5 备课助手" />
+  <Description DefaultValue="离线课堂活动、思维导图、网页嵌入与原生放映辅助。" />
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-80.png" />
+  <SupportUrl DefaultValue="https://github.com/TanchiPanda/r6t5-classppt" />
+
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+  </AppDomains>
+
+  <Hosts>
+    <Host Name="Presentation" />
+  </Hosts>
+
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:3000/taskpane.html" />
+  </DefaultSettings>
+
+  <Permissions>ReadWriteDocument</Permissions>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <DesktopFormFactor>
+          <FunctionFile resid="Commands.Url" />
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="r6t5Tab">
+
+              <Group id="grpAccount">
+                <Label resid="Grp.Account.Label" />
+                <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                <Control xsi:type="Button" id="btnLogin">
+                  <Label resid="Btn.Login.Label" />
+                  <Supertip><Title resid="Btn.Login.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnCloud">
+                  <Label resid="Btn.Cloud.Label" />
+                  <Supertip><Title resid="Btn.Cloud.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+              </Group>
+
+              <Group id="grpInsert">
+                <Label resid="Grp.Insert.Label" />
+                <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                <Control xsi:type="Button" id="btnActivities">
+                  <Label resid="Btn.Activities.Label" />
+                  <Supertip><Title resid="Btn.Activities.Label" /><Description resid="Supertip.Activities" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.Activities.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnMindmap">
+                  <Label resid="Btn.Mindmap.Label" />
+                  <Supertip><Title resid="Btn.Mindmap.Label" /><Description resid="Supertip.Mindmap" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.Mindmap.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnWeb">
+                  <Label resid="Btn.Web.Label" />
+                  <Supertip><Title resid="Btn.Web.Label" /><Description resid="Supertip.Web" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.Web.Url" /></Action>
+                </Control>
+              </Group>
+
+              <Group id="grpInteract">
+                <Label resid="Grp.Interact.Label" />
+                <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                <Control xsi:type="Button" id="btnQuiz">
+                  <Label resid="Btn.Quiz.Label" />
+                  <Supertip><Title resid="Btn.Quiz.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnQr">
+                  <Label resid="Btn.Qr.Label" />
+                  <Supertip><Title resid="Btn.Qr.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+              </Group>
+
+              <Group id="grpTeach">
+                <Label resid="Grp.Teach.Label" />
+                <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                <Control xsi:type="Button" id="btnSlideshow">
+                  <Label resid="Btn.Slideshow.Label" />
+                  <Supertip><Title resid="Btn.Slideshow.Label" /><Description resid="Supertip.Slideshow" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ExecuteFunction"><FunctionName>r6t5SlideShow</FunctionName></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnPresenterView">
+                  <Label resid="Btn.PresenterView.Label" />
+                  <Supertip><Title resid="Btn.PresenterView.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnCast">
+                  <Label resid="Btn.Cast.Label" />
+                  <Supertip><Title resid="Btn.Cast.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnStartClass">
+                  <Label resid="Btn.StartClass.Label" />
+                  <Supertip><Title resid="Btn.StartClass.Label" /><Description resid="Supertip.StartClass" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnRehearse">
+                  <Label resid="Btn.Rehearse.Label" />
+                  <Supertip><Title resid="Btn.Rehearse.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+              </Group>
+
+              <Group id="grpHelp">
+                <Label resid="Grp.Help.Label" />
+                <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                <Control xsi:type="Button" id="btnAbout">
+                  <Label resid="Btn.About.Label" />
+                  <Supertip><Title resid="Btn.About.Label" /><Description resid="Supertip.About" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.About.Url" /></Action>
+                </Control>
+                <Control xsi:type="Button" id="btnTutorial">
+                  <Label resid="Btn.Tutorial.Label" />
+                  <Supertip><Title resid="Btn.Tutorial.Label" /><Description resid="Supertip.Disabled" /></Supertip>
+                  <Icon><bt:Image size="16" resid="Icon.Default" /><bt:Image size="32" resid="Icon.Default" /><bt:Image size="80" resid="Icon.Default" /></Icon>
+                  <Action xsi:type="ShowTaskpane"><TaskpaneId>r6t5Pane</TaskpaneId><SourceLocation resid="Panel.ComingSoon.Url" /></Action>
+                </Control>
+              </Group>
+
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon.Default" DefaultValue="https://localhost:3000/assets/icon-32.png" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Commands.Url" DefaultValue="https://localhost:3000/commands.html" />
+        <bt:Url id="Panel.Activities.Url" DefaultValue="https://localhost:3000/taskpane.html?panel=activities" />
+        <bt:Url id="Panel.Mindmap.Url" DefaultValue="https://localhost:3000/taskpane.html?panel=mindmap" />
+        <bt:Url id="Panel.Web.Url" DefaultValue="https://localhost:3000/taskpane.html?panel=web" />
+        <bt:Url id="Panel.About.Url" DefaultValue="https://localhost:3000/taskpane.html?panel=about" />
+        <bt:Url id="Panel.ComingSoon.Url" DefaultValue="https://localhost:3000/taskpane.html?panel=coming-soon" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="R6T5 备课助手" />
+        <bt:String id="Grp.Account.Label" DefaultValue="账号与云" />
+        <bt:String id="Grp.Insert.Label" DefaultValue="插入工具" />
+        <bt:String id="Grp.Interact.Label" DefaultValue="课堂互动" />
+        <bt:String id="Grp.Teach.Label" DefaultValue="授课控制" />
+        <bt:String id="Grp.Help.Label" DefaultValue="帮助" />
+        <bt:String id="Btn.Login.Label" DefaultValue="未登录" />
+        <bt:String id="Btn.Cloud.Label" DefaultValue="R6T5 Cloud" />
+        <bt:String id="Btn.Activities.Label" DefaultValue="课堂活动" />
+        <bt:String id="Btn.Mindmap.Label" DefaultValue="思维导图" />
+        <bt:String id="Btn.Web.Label" DefaultValue="插入网页" />
+        <bt:String id="Btn.Quiz.Label" DefaultValue="随堂小测" />
+        <bt:String id="Btn.Qr.Label" DefaultValue="二维码互动" />
+        <bt:String id="Btn.Slideshow.Label" DefaultValue="放映" />
+        <bt:String id="Btn.PresenterView.Label" DefaultValue="演讲者视图" />
+        <bt:String id="Btn.Cast.Label" DefaultValue="传屏放映" />
+        <bt:String id="Btn.StartClass.Label" DefaultValue="开始上课" />
+        <bt:String id="Btn.Rehearse.Label" DefaultValue="课堂排练" />
+        <bt:String id="Btn.About.Label" DefaultValue="关于" />
+        <bt:String id="Btn.Tutorial.Label" DefaultValue="教程" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="Supertip.Disabled" DefaultValue="该功能将在后续版本开放。" />
+        <bt:String id="Supertip.Activities" DefaultValue="打开单机课堂活动工具。" />
+        <bt:String id="Supertip.Mindmap" DefaultValue="打开离线思维导图。" />
+        <bt:String id="Supertip.Web" DefaultValue="在面板中打开在线网页。" />
+        <bt:String id="Supertip.Slideshow" DefaultValue="调用 PowerPoint 原生放映；若未自动开始，请按 F5。" />
+        <bt:String id="Supertip.StartClass" DefaultValue="未来接入上课内核；当前版本不开发，且不影响放映底部工具栏。" />
+        <bt:String id="Supertip.About" DefaultValue="查看版本与兼容信息。" />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
