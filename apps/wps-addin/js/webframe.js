@@ -70,7 +70,7 @@
     root.querySelector('#wfExternal').onclick = function () {
       if (currentUrl) global.open(currentUrl, '_blank');
       else load(input.value);
-    });
+    };
 
     if (saved.url) load(saved.url);
 
