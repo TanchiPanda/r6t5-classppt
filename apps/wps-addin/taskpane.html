@@ -8,22 +8,26 @@
 </head>
 <body>
   <header class="r6t5-header">
-    <div class="r6t5-logo">R6T5</div>
-    <div>
-      <h1 id="panelTitle">备课助手</h1>
-      <p id="panelSubtitle" class="r6t5-subtitle">离线授课插件 · M0 骨架</p>
+    <div class="r6t5-logo">R6</div>
+    <div class="r6t5-title">
+      <h1>R6T5 备课助手</h1>
+      <p class="r6t5-subtitle" id="subtitle">离线授课工具 · v0.0.1</p>
     </div>
   </header>
 
-  <main id="panelBody" class="r6t5-body">
-    <p class="r6t5-loading">正在加载面板…</p>
-  </main>
+  <nav class="r6t5-tabs" id="tabs">
+    <button class="tab" data-panel="activities">课堂活动</button>
+    <button class="tab" data-panel="mindmap">思维导图</button>
+    <button class="tab" data-panel="web">插入网页</button>
+    <button class="tab tab-right" data-panel="about">关于</button>
+  </nav>
 
-  <footer class="r6t5-footer">
-    <span>ppt/extra · WPS 加载项</span>
-    <span id="panelId"></span>
-  </footer>
+  <main id="view" class="r6t5-view"></main>
 
-  <script src="js/taskpane.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/activities.js"></script>
+  <script src="js/mindmap.js"></script>
+  <script src="js/webframe.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
